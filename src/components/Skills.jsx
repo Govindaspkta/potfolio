@@ -1,195 +1,150 @@
-import { motion } from 'framer-motion'
-import { playSound } from '../utils/sounds'
-import './Skills.css'
+import { motion } from "framer-motion";
+import { playSound } from "../utils/sounds";
+import "./Skills.css";
+
+const LUXURY_EASE = [0.22, 1, 0.36, 1];
+
+const skillCategories = [
+  {
+    category: "Backend",
+    icon: "⚙️",
+    skills: [
+      { name: "Python", level: 0.95, label: "95%" },
+      { name: "Django", level: 0.92, label: "92%" },
+      { name: "DRF", level: 0.90, label: "90%" },
+      { name: "FastAPI", level: 0.85, label: "85%" },
+      { name: "Flask", level: 0.88, label: "88%" },
+      { name: "REST APIs", level: 0.94, label: "94%" },
+      { name: "JWT Auth", level: 0.90, label: "90%" },
+    ],
+  },
+  {
+    category: "Data Science",
+    icon: "📊",
+    skills: [
+      { name: "NumPy", level: 0.85, label: "85%" },
+      { name: "Pandas", level: 0.88, label: "88%" },
+      { name: "Matplotlib", level: 0.86, label: "86%" },
+      { name: "Seaborn", level: 0.82, label: "82%" },
+      { name: "Scikit-learn", level: 0.80, label: "80%" },
+      { name: "Jupyter Notebook", level: 0.88, label: "88%" },
+    ],
+  },
+  {
+    category: "Database",
+    icon: "💾",
+    skills: [
+      { name: "PostgreSQL", level: 0.90, label: "90%" },
+      { name: "SQLite", level: 0.85, label: "85%" },
+      { name: "Redis", level: 0.82, label: "82%" },
+      { name: "Database Design", level: 0.88, label: "88%" },
+      { name: "Query Optimization", level: 0.86, label: "86%" },
+    ],
+  },
+  {
+    category: "Tools & DevOps",
+    icon: "🛠️",
+    skills: [
+      { name: "Git / GitHub", level: 0.92, label: "92%" },
+      { name: "Docker", level: 0.85, label: "85%" },
+      { name: "Google OAuth", level: 0.86, label: "86%" },
+      { name: "Linux Workflow", level: 0.87, label: "87%" },
+    ],
+  },
+];
 
 export default function Skills() {
-  const skillCategories = [
-    {
-      category: 'Backend',
-      color: '#c91b68',
-      icon: '⚙️',
-      skills: [
-        { name: 'Python', level: 95 },
-        { name: 'Django', level: 92 },
-        { name: 'DRF', level: 90 },
-        { name: 'FastAPI', level: 85 },
-        { name: 'Flask', level: 88 },
-        { name: 'REST APIs', level: 94 },
-        { name: 'JWT Auth', level: 90 }
-      ]
-    },
-    {
-      category: 'Data Science',
-      color: '#20d9a3',
-      icon: '📊',
-      skills: [
-        { name: 'NumPy', level: 85 },
-        { name: 'Pandas', level: 88 },
-        { name: 'Matplotlib', level: 86 },
-        { name: 'Seaborn', level: 82 },
-        { name: 'Scikit-learn', level: 80 },
-        { name: 'Jupyter Notebook', level: 88 }
-      ]
-    },
-    {
-      category: 'Database',
-      color: '#809fff',
-      icon: '💾',
-      skills: [
-        { name: 'PostgreSQL', level: 90 },
-        { name: 'SQLite', level: 85 },
-        { name: 'Redis', level: 82 },
-        { name: 'Database Design', level: 88 },
-        { name: 'Query Optimization', level: 86 }
-      ]
-    },
-    {
-      category: 'Tools & DevOps',
-      color: '#ffa500',
-      icon: '🛠️',
-      skills: [
-        { name: 'Git/GitHub', level: 92 },
-        { name: 'Docker', level: 85 },
-        { name: 'Google OAuth', level: 86 },
-        { name: 'Linux', level: 87 },
-      ]
-    }
-  ]
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1
-      }
-    }
-  }
-
-  const categoryVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: 'easeOut' }
-    }
-  }
-
-  const skillVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.5, ease: 'easeOut' }
-    }
-  }
-
-  const handleSkillHover = () => {
-    playSound('hover')
-  }
-
-  const handleSkillClick = () => {
-    playSound('click')
-  }
-
   return (
     <section className="skills" id="skills">
-      <div className="container">
-        {/* Header */}
+      <div className="skills-full-wrap">
         <motion.div
           className="skills-header"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: LUXURY_EASE }}
         >
-          <h2>Technical Arsenal</h2>
+          <div>
+            <span className="section-eyebrow">03 / Capabilities</span>
+            <h2>Technical Arsenal</h2>
+          </div>
           <p className="skills-subtitle">
-            Backend engineering, data science, and database expertise
+            Core backend frameworks, data science tooling, and database systems I rely on in production.
           </p>
         </motion.div>
 
-        {/* Skills Categories */}
-        <motion.div
-          className="skills-grid-wrapper"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
+        <div className="skills-grid-wrapper">
           {skillCategories.map((category, catIndex) => (
             <motion.div
               key={category.category}
               className="skill-category"
-              variants={categoryVariants}
-              style={{ '--category-color': category.color }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.6, delay: catIndex * 0.08, ease: LUXURY_EASE }}
             >
-              {/* Category Header */}
               <div className="category-header">
-                <span className="category-icon">{category.icon}</span>
-                <h3 className="category-title">{category.category}</h3>
+                <div className="category-title-group">
+                  <span className="category-icon">{category.icon}</span>
+                  <h3 className="category-title">{category.category}</h3>
+                </div>
+                <span className="category-count">{category.skills.length} tools</span>
               </div>
 
-              {/* Skills in this category */}
               <div className="category-skills">
                 {category.skills.map((skill, skillIndex) => (
-                  <motion.div
+                  <div
                     key={skill.name}
                     className="skill-item"
-                    variants={skillVariants}
-                    transition={{ delay: skillIndex * 0.05 }}
-                    onMouseEnter={handleSkillHover}
-                    onClick={handleSkillClick}
-                    whileHover={{ y: -4 }}
+                    onMouseEnter={() => playSound("hover")}
+                    onClick={() => playSound("click")}
                   >
-                    {/* Skill Name */}
                     <div className="skill-name">
                       <h4>{skill.name}</h4>
-                      <span className="skill-level">{skill.level}%</span>
+                      <span className="skill-level">{skill.label}</span>
                     </div>
 
-                    {/* Progress Bar */}
                     <div className="skill-bar">
                       <motion.div
                         className="skill-progress"
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ delay: skillIndex * 0.1, duration: 1 }}
+                        initial={{ scaleX: 0 }}
+                        whileInView={{ scaleX: skill.level }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{
+                          duration: 0.85,
+                          delay: 0.1 + skillIndex * 0.05,
+                          ease: LUXURY_EASE,
+                        }}
                       />
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Stats Section */}
         <motion.div
           className="skills-stats"
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.3 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: LUXURY_EASE }}
         >
           <div className="stat">
             <div className="stat-number">22+</div>
             <div className="stat-label">Technologies</div>
           </div>
-          <div className="stat-divider" />
           <div className="stat">
             <div className="stat-number">4</div>
-            <div className="stat-label">Categories</div>
+            <div className="stat-label">Core Domains</div>
           </div>
-          <div className="stat-divider" />
           <div className="stat">
             <div className="stat-number">8+</div>
-            <div className="stat-label">Projects Built</div>
+            <div className="stat-label">Shipped Projects</div>
           </div>
         </motion.div>
       </div>
     </section>
-  )
+  );
 }

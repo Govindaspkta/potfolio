@@ -1,496 +1,188 @@
-/* =====================================================
-   GLOBAL CSS
-   Govinda Sapkota Portfolio
-===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
+  /* =========================================
+     GOLDEN SUMMER FIELDS — LUXURY PALETTE
+  ========================================= */
+  --bg-primary: #F6F4D8;        /* Warm Cream Base */
+  --bg-secondary: #ECE8C4;      /* Soft Botanical Tint */
+  --bg-card: #EEDBB7;           /* Warm Sand Elevated Surface */
+  --bg-card-alt: #DCE1BE;       /* Pale Sage Surface */
+  --bg-card-hover: #E6CE9E;
 
-  /* ===========================
-     COLORS
-  =========================== */
+  /* Brand & Accents */
+  --primary: #C79667;           /* Toasted Caramel (Primary CTA / Highlights) */
+  --primary-hover: #B07E4E;
+  --secondary: #7D8C63;         /* Deep Botanical Sage */
+  --sage-muted: #C2CBA8;        /* Subtle Borders & Badges */
 
-  --bg-primary: #070B14;
-  --bg-secondary: #101827;
-  --bg-card: #151C2E;
-  --bg-card-hover: #1B2438;
+  /* High-Contrast Editorial Ink */
+  --text-primary: #22261C;      /* Deep Olive Charcoal */
+  --text-secondary: #4E5444;    /* Warm Slate Olive */
+  --text-muted: #767D6A;
 
-  --border: #273248;
+  --border: rgba(34, 38, 28, 0.12);
+  --border-strong: rgba(199, 150, 103, 0.45);
 
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
+  /* Status */
+  --success: #3E6B48;
+  --danger: #B84A39;
 
-  --primary: #3B82F6;
-  --primary-hover: #2563EB;
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --secondary: #8B5CF6;
-
-  --success: #22C55E;
-  --danger: #EF4444;
-  --warning: #F59E0B;
-
-  /* ===========================
-     TYPOGRAPHY
-  =========================== */
-
-  --font-sans:
-    "Inter",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Helvetica,
-    Arial,
-    sans-serif;
-
-  /* ===========================
-     LAYOUT
-  =========================== */
-
-  --container-width: 1240px;
-
+  /* Layout & Radii */
+  --container-width: 1200px;
   --radius-sm: 12px;
   --radius-md: 18px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  --radius-lg: 26px;
 
-  /* ===========================
-     EFFECTS
-  =========================== */
+  /* Soft Warm Shadows (No heavy black mud) */
+  --shadow-sm: 0 8px 24px rgba(34, 38, 28, 0.06);
+  --shadow-lg: 0 20px 50px rgba(34, 38, 28, 0.10);
 
-  --transition: all .35s ease;
-
-  --shadow-sm:
-    0 10px 30px rgba(0,0,0,.18);
-
-  --shadow-lg:
-    0 25px 70px rgba(0,0,0,.35);
-
+  /* GPU-Only Transition */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ===========================
-   RESET
-=========================== */
-
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+/* =========================================
+   RESET & BASE
+========================================= */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-html{
-
-  scroll-behavior:smooth;
-
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
 }
 
-body{
-
-  background:var(--bg-primary);
-
-  color:var(--text-primary);
-
-  font-family:var(--font-sans);
-
-  line-height:1.7;
-
-  overflow-x:hidden;
-
-  -webkit-font-smoothing:antialiased;
-
-  text-rendering:optimizeLegibility;
-
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* ===========================
-   GLOBAL BACKGROUND
-=========================== */
-
-body::before{
-
-content:"";
-
-position:fixed;
-
-inset:0;
-
-pointer-events:none;
-
-background:
-
-radial-gradient(
-circle at top left,
-rgba(59,130,246,.12),
-transparent 35%
-),
-
-radial-gradient(
-circle at bottom right,
-rgba(139,92,246,.10),
-transparent 35%
-);
-
-z-index:-2;
-
+/* Tactile Paper Grain Overlay (0% JS / 0% Lag) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 }
 
-body::after{
-
-content:"";
-
-position:fixed;
-
-inset:0;
-
-pointer-events:none;
-
-background-image:
-
-linear-gradient(
-rgba(255,255,255,.03) 1px,
-transparent 1px
-),
-
-linear-gradient(
-90deg,
-rgba(255,255,255,.03) 1px,
-transparent 1px
-);
-
-background-size:60px 60px;
-
-mask-image:radial-gradient(circle,black 55%,transparent 100%);
-
-z-index:-1;
-
-opacity:.35;
-
+/* =========================================
+   TYPOGRAPHY & ELEMENTS
+========================================= */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
 }
 
-/* ===========================
-   TYPOGRAPHY
-=========================== */
-
-h1{
-
-font-size:clamp(3rem,6vw,5rem);
-
-font-weight:800;
-
-line-height:1.05;
-
-letter-spacing:-2px;
-
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.06;
 }
 
-h2{
-
-font-size:clamp(2.2rem,5vw,3.5rem);
-
-font-weight:700;
-
-line-height:1.15;
-
+h2 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.15;
 }
 
-h3{
-
-font-size:1.8rem;
-
-font-weight:700;
-
+h3 {
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-weight: 600;
 }
 
-h4{
-
-font-size:1.3rem;
-
-font-weight:600;
-
+p {
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 1.8vw, 1.08rem);
 }
 
-p{
-
-font-size:1.05rem;
-
-line-height:1.9;
-
-color:var(--text-secondary);
-
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.25s var(--ease-luxury);
 }
 
-/* ===========================
-   LINKS
-=========================== */
-
-a{
-
-text-decoration:none;
-
-color:var(--primary);
-
-transition:var(--transition);
-
+img {
+  max-width: 100%;
+  display: block;
 }
 
-a:hover{
-
-color:var(--secondary);
-
+button, input, textarea {
+  font-family: inherit;
 }
 
-/* ===========================
-   IMAGES
-=========================== */
-
-img{
-
-max-width:100%;
-
-display:block;
-
+.container {
+  width: min(100% - 2rem, var(--container-width));
+  margin-inline: auto;
 }
 
-/* ===========================
-   LIST
-=========================== */
-
-ul{
-
-list-style:none;
-
+section {
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  position: relative;
 }
 
-/* ===========================
-   BUTTONS
-=========================== */
-
-button{
-
-font-family:inherit;
-
-cursor:pointer;
-
-border:none;
-
-outline:none;
-
-transition:var(--transition);
-
+.text-gradient {
+  background: linear-gradient(135deg, #B57B45 0%, #6C7D52 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-/* ===========================
-   INPUTS
-=========================== */
-
-input,
-textarea{
-
-font-family:inherit;
-
-outline:none;
-
+/* Custom Warm Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sage-muted);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
 }
 
-/* ===========================
-   CONTAINER
-=========================== */
-
-.container{
-
-width:min(100% - 2rem,var(--container-width));
-
-margin-inline:auto;
-
+::selection {
+  background: var(--primary);
+  color: #FFFDF9;
 }
 
-/* ===========================
-   SECTION
-=========================== */
-
-section{
-
-padding:110px 0;
-
-position:relative;
-
+/* =========================================
+   SHARED KEYFRAMES (GPU-ONLY)
+========================================= */
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.55; }
 }
 
-/* ===========================
-   GLASS CARD
-=========================== */
-
-.glass{
-
-background:rgba(255,255,255,.04);
-
-border:1px solid rgba(255,255,255,.08);
-
-backdrop-filter:blur(18px);
-
-border-radius:var(--radius-lg);
-
-box-shadow:var(--shadow-lg);
-
+@keyframes floatGentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
 }
 
-/* ===========================
-   SCROLLBAR
-=========================== */
-
-::-webkit-scrollbar{
-
-width:10px;
-
-}
-
-::-webkit-scrollbar-track{
-
-background:var(--bg-primary);
-
-}
-
-::-webkit-scrollbar-thumb{
-
-background:var(--primary);
-
-border-radius:999px;
-
-}
-
-::-webkit-scrollbar-thumb:hover{
-
-background:var(--secondary);
-
-}
-
-/* ===========================
-   TEXT SELECTION
-=========================== */
-
-::selection{
-
-background:var(--primary);
-
-color:white;
-
-}
-
-/* ===========================
-   ANIMATIONS
-=========================== */
-
-@keyframes float{
-
-0%,100%{
-
-transform:translateY(0px);
-
-}
-
-50%{
-
-transform:translateY(-12px);
-
-}
-
-}
-
-@keyframes fadeUp{
-
-from{
-
-opacity:0;
-
-transform:translateY(35px);
-
-}
-
-to{
-
-opacity:1;
-
-transform:translateY(0);
-
-}
-
-}
-
-@keyframes pulse{
-
-0%,100%{
-
-opacity:1;
-
-}
-
-50%{
-
-opacity:.6;
-
-}
-
-}
-
-/* ===========================
-   RESPONSIVE
-=========================== */
-
-@media (max-width:992px){
-
-section{
-
-padding:90px 0;
-
-}
-
-}
-
-@media (max-width:768px){
-
-.container{
-
-width:min(100% - 1.5rem,var(--container-width));
-
-}
-
-h1{
-
-font-size:3rem;
-
-}
-
-h2{
-
-font-size:2.3rem;
-
-}
-
-section{
-
-padding:75px 0;
-
-}
-
-}
-
-@media (max-width:480px){
-
-h1{
-
-font-size:2.5rem;
-
-}
-
-h2{
-
-font-size:2rem;
-
-}
-
-p{
-
-font-size:1rem;
-
-}
-
+/* Respect Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
