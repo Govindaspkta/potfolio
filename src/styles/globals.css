@@ -186,3 +186,28 @@ section {
     scroll-behavior: auto !important;
   }
 }
+
+.tilt-card-shell {
+  position: relative;
+  overflow: hidden;
+}
+
+.tilt-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(255, 253, 245, 0.38),
+    transparent 65%
+  );
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tilt-card-shell:hover .tilt-sheen {
+    opacity: 1;
+  }
+}

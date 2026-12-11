@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { playSound } from "../utils/sounds";
+import TiltCard from "./TiltCard";
 import "./Projects.css";
 
 const LUXURY_EASE = [0.22, 1, 0.36, 1];
@@ -158,7 +159,7 @@ export default function Projects() {
 
         <div className="projects-grid">
           {filteredProjects.map((project, idx) => (
-            <motion.article
+            <TiltCard
               key={`${activeFilter}-${project.id}`}
               className="project-card"
               initial={{ opacity: 0, y: 18 }}
@@ -220,7 +221,7 @@ export default function Projects() {
                   </a>
                 )}
               </div>
-            </motion.article>
+            </TiltCard>
           ))}
         </div>
 
