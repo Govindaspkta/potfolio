@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://govinda-sapkota.com.np/sitemap.xml
