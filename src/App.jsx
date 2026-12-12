@@ -1,18 +1,17 @@
 import { motion, useScroll, useSpring } from "framer-motion";
 import Preloader from "./components/Preloader";
 import CustomCursor from "./components/CustomCursor";
+import CommandPalette from "./components/CommandPalette";
 import Navbar from "./components/Navbar";
 import Hero from "./components/hero/Hero";
 import About from "./components/About";
 import Projects from "./components/Projects";
+import ApiSandbox from "./components/ApiSandbox";
 import Skills from "./components/Skills";
 import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-       import ApiSandbox from "./components/ApiSandbox";
-
-// import avatar from "../assets/govinda.png";
-
+import Research from "./components/Research";
 
 export default function App() {
   const { scrollYProgress } = useScroll();
@@ -22,6 +21,7 @@ export default function App() {
     <>
       <Preloader />
       <CustomCursor />
+      <CommandPalette />
 
       {/* Top Caramel Reading Progress Line */}
       <motion.div
@@ -41,11 +41,11 @@ export default function App() {
 
       <Navbar />
       <main>
-
-<Hero />
+        <Hero />
 <About />
 <Projects />
 <ApiSandbox />
+<Research />
 <Skills />
 <Testimonials />
 <Contact />

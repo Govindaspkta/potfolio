@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { playSound } from "../utils/sounds";
 import TiltCard from "./TiltCard";
+import ProjectDrawer from "./ProjectDrawer";
 import "./Projects.css";
 
 const LUXURY_EASE = [0.22, 1, 0.36, 1];
@@ -14,6 +15,10 @@ const projectsData = [
     filterKey: "live",
     description:
       "Production Customer Relationship Management platform engineered during my backend internship—featuring role-based access, lead pipelines, and PostgreSQL optimization.",
+    architecture:
+      "Built on Django REST Framework with modular service-layer isolation, role-based JWT authentication, and composite PostgreSQL indexes across lead-stage tables.",
+    outcome:
+      "Shipped to production at Autonomous Technology, cutting lead-pipeline query overhead and streamlining sales team workflows.",
     tech: ["Django", "DRF", "React", "PostgreSQL"],
     status: "Live",
     link: "https://crm.autonomoustechnology.net/",
@@ -27,6 +32,10 @@ const projectsData = [
     filterKey: "live",
     description:
       "Public complaint and grievance management platform enabling real-time issue reporting, status tracking, and Redis-cached API performance.",
+    architecture:
+      "RESTful Django backend paired with a React SPA, using Redis cache invalidation on complaint status updates and structured audit logs.",
+    outcome:
+      "Deployed live on Vercel with sub-20ms cached feed reads and real-time citizen issue tracking.",
     tech: ["Django", "React", "PostgreSQL", "Redis"],
     status: "Live",
     link: "https://complaint-mgmnt-sys.vercel.app/",
@@ -40,6 +49,10 @@ const projectsData = [
     filterKey: "ai",
     description:
       "Machine learning market forecasting portal combining Pandas/Scikit-learn data pipelines with interactive visualizations and a Django API layer.",
+    architecture:
+      "Offline feature-engineering pipeline in Pandas & Scikit-learn serialized into a Django inference endpoint serving historical and forecast series.",
+    outcome:
+      "Automated technical indicator extraction and multi-horizon trend visualization for equity analysis.",
     tech: ["Python", "Django", "Pandas", "Scikit-learn", "React"],
     status: "Complete",
     link: "https://github.com/Govindaspkta/stock-prediction-portal",
@@ -53,6 +66,10 @@ const projectsData = [
     filterKey: "fullstack",
     description:
       "Interactive competitive quiz system powered by Flask, Redis leaderboards, and PostgreSQL analytics for instant score aggregation.",
+    architecture:
+      "Lightweight Flask API utilizing Redis sorted sets (ZSET) for O(log N) live leaderboard ranking and PostgreSQL for persistent attempt history.",
+    outcome:
+      "Handled concurrent quiz sessions with instant rank recalculation and zero database lock contention.",
     tech: ["Flask", "React", "Redis", "PostgreSQL"],
     status: "Complete",
     link: "https://github.com/Govindaspkta/Quiz-Master",
@@ -66,6 +83,10 @@ const projectsData = [
     filterKey: "fullstack",
     description:
       "End-to-end tour and destination booking web application featuring itinerary management, user authentication, and responsive UI.",
+    architecture:
+      "Server-rendered Django MVT architecture with transactional booking locks to prevent double-reservations.",
+    outcome:
+      "Complete booking lifecycle from package discovery to confirmation and user trip history.",
     tech: ["Django", "JavaScript", "HTML/CSS", "SQLite"],
     status: "Complete",
     link: "https://github.com/Govindaspkta/Travel-Booking-Application",
@@ -79,6 +100,10 @@ const projectsData = [
     filterKey: "fullstack",
     description:
       "Digital bookstore with automated inventory control, order workflows, and relational MySQL schema design.",
+    architecture:
+      "Normalized MySQL relational schema managing catalog stock, cart sessions, and order fulfillment states.",
+    outcome:
+      "Reliable CRUD inventory management with role-separated admin and customer flows.",
     tech: ["PHP", "MySQL", "JavaScript", "CSS3"],
     status: "Complete",
     link: "#",
@@ -102,6 +127,7 @@ const impactStats = [
 
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("all");
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const filteredProjects =
     activeFilter === "all"
@@ -198,26 +224,26 @@ export default function Projects() {
               </div>
 
               <div className="project-links">
+                <button
+                  type="button"
+                  className="link-btn view-btn"
+                  onClick={() => {
+                    playSound("click");
+                    setSelectedProject(project);
+                  }}
+                >
+                  Architecture &amp; Case Study
+                </button>
+
                 {project.link !== "#" && (
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-btn view-btn"
-                    onClick={() => playSound("click")}
-                  >
-                    {project.status === "Live" ? "Visit Live" : "View Build"} ↗
-                  </a>
-                )}
-                {project.github && project.github !== "#" && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="link-btn github-btn"
                     onClick={() => playSound("click")}
                   >
-                    Source ↗
+                    {project.status === "Live" ? "Live ↗" : "Repo ↗"}
                   </a>
                 )}
               </div>
@@ -248,6 +274,12 @@ export default function Projects() {
           ))}
         </motion.div>
       </div>
+
+      {/* Interactive Slide-Over Case Study Drawer */}
+      <ProjectDrawer
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 }
